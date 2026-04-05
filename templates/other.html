@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/series.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo-link">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Ovyra Logo" class="logoHead">
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/movies" class="nav-item {% if request.path.startswith('/movies') %}active{% endif %}">Movies</a>
+        <a href="/series" class="nav-item {% if request.path.startswith('/series') %}active{% endif %}">Series</a>
+        <a href="/admin" class="nav-item admin {% if request.path.startswith('/admin') %}active{% endif %}">Admin Panel</a>
+        <a href="/other" class="nav-item {% if request.path.startswith('/other') %}active{% endif %}">other</a>
+
+      </nav>
+    </div>
+  </header>
+
+    <main>
+        {% if other_list %}
+        <div class="card-container">
+            {% for item in other_list %}
+            <a href="{{ item.link }}" class="externnal">
+                <div class="cards">
+                    <img class="logo" src="{{ item.logo }}" alt="{{ item.title }}"
+                        onerror="this.onerror=null; this.src='/static/logo.png';">
+                    <div class="content">
+                        <h1>{{ item.title }}</h1>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-message">No items available.</p>
+        {% endif %}
+    </main>
+
+</body>
+
+</html>

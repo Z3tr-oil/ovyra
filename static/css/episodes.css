@@ -1,0 +1,118 @@
+@import url("main.css");
+
+:root {
+    --bg-dark: #0f0c1c;
+    --bg-surface: #1f1630;
+    --bg-accent: #3c1f5f;
+    --primary: #9c6ef2;
+    --text: #e0e0e0;
+    --transition: 0.3s ease;
+    --text-light: #e0e0e0;
+    --bg-card: #1f1630;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--primary);
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+p {
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 20px;
+}
+
+video {
+    width: 85%;
+    max-width: 1000px;
+    border-radius: 15px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.8);
+    background-color: #000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+video:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 35px rgba(0,0,0,0.9);
+}
+
+.episodes-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.episodes-list li {
+    background-color: var(--bg-card);
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    cursor: pointer;
+}
+
+.episodes-list li:hover {
+    transform: scale(1.05);
+    background-color: #3c1f5f;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+.episodes-list a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.episodes-list a.active, 
+.episodes-list a:hover {
+    color: var(--primary);
+}
+
+h2.section-title {
+    text-align: center;
+    color: var(--primary);
+    font-size: 2rem;
+    margin: 30px 0 20px;
+}
+
+.description-section {
+    max-width: 900px;
+    margin: 40px auto 60px;
+    padding: 25px;
+    background-color: var(--bg-card);
+    border-radius: 15px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.7);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.description-section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.8);
+}
+
+.description-text {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: center;
+}

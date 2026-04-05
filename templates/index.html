@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ovyra Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<style>
+  .title{
+    margin: auto;
+    text-align: center;
+    background-color: #3c1f5f;
+  }
+</style>
+<body>
+
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo-link">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Ovyra Logo" class="logoHead">
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/movies" class="nav-item {% if request.path.startswith('/movies') %}active{% endif %}">Movies</a>
+        <a href="/series" class="nav-item {% if request.path.startswith('/series') %}active{% endif %}">Series</a>
+        <a href="/admin" class="nav-item admin {% if request.path.startswith('/admin') %}active{% endif %}">Admin
+          Panel</a>
+        <a href="/other" class="nav-item {% if request.path.startswith('/other') %}active{% endif %}">other</a>
+
+      </nav>
+    </div>
+  </header>
+
+
+
+  <div class="dashboard-container">
+    <div class="dashboard-card">
+      <h2>Movies</h2>
+      <p>{{ movies_count }}</p>
+    </div>
+    <div class="dashboard-card">
+      <h2>Series</h2>
+      <p>{{ series_count }}</p>
+    </div>
+    <div class="dashboard-card">
+      <h2>Other</h2>
+      <p>{{ other_count }}</p>
+    </div>
+  </div>
+  <canvas id="libraryChart"></canvas>
+
+
+
+  <h1 class="title">all</h1>
+  <main>
+    {% if movies %}
+    <div class="card-container">
+      {% for movie in movies %}
+      <a href="{{ movie.link }}" class="externnal">
+        <div class="cards">
+          <img class="logo" src="{{ movie.logo }}" alt="{{ movie.title }}"
+            onerror="this.onerror=null; this.src='/static/logo.png';">
+          <div class="content">
+            <h1>{{ movie.title }}</h1>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-message">No movies available.</p>
+    {% endif %}
+
+    {% if series_list %}
+    <div class="card-container">
+      {% for series in series_list %}
+      <a href="{{ series.link }}" class="externnal">
+        <div class="cards">
+          <img class="logo" src="{{ series.logo }}" alt="{{ series.title }}"
+            onerror="this.onerror=null; this.src='/static/logo.png';">
+          <div class="content">
+            <h1>{{ series.title }}</h1>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-message">No series available.</p>
+    {% endif %}
+
+    {% if other_list %}
+    <div class="card-container">
+      {% for item in other_list %}
+      <a href="{{ item.link }}" class="externnal">
+        <div class="cards">
+          <img class="logo" src="{{ item.logo }}" alt="{{ item.title }}"
+            onerror="this.onerror=null; this.src='/static/logo.png';">
+          <div class="content">
+            <h1>{{ item.title }}</h1>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-message">No items available.</p>
+    {% endif %}
+  </main>
+
+  <script>
+    const ctx = document.getElementById('libraryChart').getContext('2d');
+    const data = {
+      labels: ['Movies', 'Series', 'Other'],
+      datasets: [{
+        label: 'Library Items',
+        data: [{{ movies_count }}, {{ series_count }}, {{ other_count }}],
+    backgroundColor: ['#9c6ef2', '#c593e8', '#6ec2f2'],
+      borderColor: ['#7a3ee0', '#9a3ed2', '#3e9ce0'],
+        borderWidth: 2
+    }]
+  };
+    const config = {
+      type: 'bar',
+      data: data,
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#e0e0e0' } }
+        }
+      }
+    };
+    new Chart(ctx, config);
+  </script>
+
+
+</body>
+
+</html>

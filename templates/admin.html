@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ovyra Admin Panel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <a href="/" class="logo-link">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Ovyra Logo" class="logoHead">
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">Home</a>
+        <a href="/movies" class="nav-item {% if request.path.startswith('/movies') %}active{% endif %}">Movies</a>
+        <a href="/series" class="nav-item {% if request.path.startswith('/series') %}active{% endif %}">Series</a>
+        <a href="/admin" class="nav-item admin {% if request.path.startswith('/admin') %}active{% endif %}">Admin Panel</a>
+        <a href="/other" class="nav-item {% if request.path.startswith('/other') %}active{% endif %}">other</a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Admin Dashboard -->
+  <main class="admin-container">
+
+    <h1>Admin Dashboard</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="flash-messages">
+      {% for msg in messages %}
+      <li>{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Add New Movie/Series Form -->
+    <div class="admin-section">
+      <h2>Add New Content</h2>
+      <form method="POST" enctype="multipart/form-data">
+
+        <label>Type:</label>
+        <select name="type" required>
+          <option value="movie">Movie</option>
+          <option value="series">Series</option>
+        </select>
+
+        <label>Title:</label>
+        <!-- FIX #1: title → name -->
+        <input type="text" name="name" placeholder="Enter movie/series title" required>
+
+        <!-- FIX #2: ADD DESCRIPTION -->
+        <label>Description:</label>
+        <textarea name="description" placeholder="Enter description"></textarea>
+
+        <label>Logo:</label>
+        <input type="file" name="logo">
+
+        <label>Episodes (for series / movie file):</label>
+        <input type="file" name="episodes" multiple>
+
+        <button type="submit">Add Content</button>
+      </form>
+
+    </div>
+
+    <hr>
+
+    <!-- Existing Movies/Series Grid -->
+    <div class="admin-section">
+      <h2>Existing Series</h2>
+      <div class="card-container">
+        {% for series in series_list %}
+        <div class="cards">
+          <img class="cardLogo" src="{{ series.logo }}" alt="{{ series.title }}"
+            onerror="this.onerror=null; this.src='/static/logo.png';">
+          <div class="content">
+            <h3>{{ series.title }}</h3>
+            <a href="{{ series.link }}" class="card-btn">Open</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h2>Existing Movies</h2>
+      <div class="card-container">
+        {% for movie in movies %}
+        <div class="cards">
+          <img class="cardLogo" src="{{ movie.logo }}" alt="{{ movie.title }}"
+            onerror="this.onerror=null; this.src='/static/logo.png';">
+          <div class="content">
+            <h3>{{ movie.title }}</h3>
+            <a href="{{ movie.link }}" class="card-btn">Open</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </main>
+
+</body>
+
+</html>

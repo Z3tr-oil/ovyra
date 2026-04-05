@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ series }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/episodes.css') }}">
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <a href="/">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="logoHead">
+    </a>
+    <nav class="nav-links">
+      <a href="/" class="nav-item">Home</a>
+      <a href="/movies" class="nav-item">Movies</a>
+      <a href="/series" class="nav-item">Series</a>
+      <a href="/admin" class="nav-item admin">Admin Panel</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  {% if description %}
+    <p class="description">{{ description }}</p>
+  {% endif %}
+
+  {% if selected %}
+  <div class="video-container">
+    <video controls>
+      <source src="{{ url_for('episode_file', folder_name=folder_name, filename=selected) }}" type="video/mp4">
+    </video>
+  </div>
+  {% endif %}
+
+  {% if episodes %}
+  <ul class="episodes-list">
+    {% for ep in episodes %}
+      <li>
+        <a href="?ep={{ ep }}" class="{% if ep == selected %}active{% endif %}">
+          {{ ep.replace('.mp4','') }}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</main>
+
+</body>
+</html>

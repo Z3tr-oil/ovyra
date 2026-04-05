@@ -1,0 +1,13 @@
+@import url("main.css");
+
+.empty-message {
+    text-align: center;
+    margin-top: 150px;
+    font-size: 1.5rem;
+    color: var(--text-dim); /* */
+}
+
+/* Series page specific hover height adjustment */
+.cards:hover .content {
+    height: 100px; /* */
+}
